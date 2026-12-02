@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 from aiogram import Bot, Dispatcher
 from aiogram.filters import CommandStart, Command
-from aiogram.types import Message, Sticker
+from aiogram.types import Message
 from aiogram import F
 from aiogram.types import CallbackQuery
 from aiogram.utils.keyboard import InlineKeyboardBuilder
@@ -21,7 +21,7 @@ async def start(message: Message):
 
 @dp.message(Command("counter"))
 async def counter(message: Message):
-    return await message.answer(f"Счётчик", reply_markup=keyboard)
+    return await message.answer("Счётчик", reply_markup=keyboard)
 
 @dp.message()
 async def echo(message: Message):
@@ -32,15 +32,9 @@ async def echo(message: Message):
         return await message.reply("Я вам не нейросеть, документики рассматривать")
     if message.sticker:
         return await message.reply_sticker(sticker=my_sticker)
-    if message.photo:
-        return await message.reply('Дипсику фотки свои кидайте, а не мне')
-    if message.location:
-        return await message.reply('Не катит, куда карту мне пихаешь')
-    if message.video:
-        return await message.reply('Не, давай текст')
-    if message.video_note:
-        return await message.reply('Не катит, пиши руками')
-    return await message.reply(message.text)
+    if message.text is not None:
+        return await message.reply(message.text)
+    return await message.reply("Такое я не понимать")
 
 
 builder = InlineKeyboardBuilder()
