@@ -1,3 +1,0 @@
-maybe, here is text
-and this is twenty line
-but length of all lines is three
